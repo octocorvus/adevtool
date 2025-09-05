@@ -151,6 +151,32 @@ export const deviceBackportConfig: Record<string, BackportConfig> = {
   "lynx": {
     sourceBuildId: ANDROID_16_QPR1_DEFAULT_BUILD_ID,
     replaceFiles: [
+      // WiFi?
+      "vendor/firmware/amss20.bin", // binary regex: wlan|wifi
+
+      // aoc, unsure what it is for
+      "vendor/firmware/aoc.bin", // binary regex: wlan|wifi, gxp, neural, modem, synaptics|touchcom, ril
+
+      // dauntless, unsure what it is for
+      "vendor/firmware/dauntless/d3m2.ec.bin",
+      "vendor/firmware/dauntless/evt.ec.bin",
+      "vendor/firmware/dauntless/proto11.ec.bin",
+
+      // device generation 7 perhaps?
+      "vendor/firmware/g7.app", // binary regex: edge|tpu, gxp
+
+      // TPU?
+      "vendor/firmware/google/edgetpu-janeiro.fw", // binary regex: edge|tpu, ril
+      "vendor/firmware/gxp_fw_core0", // binary regex: edge|tpu, gxp, ril
+      "vendor/firmware/gxp_fw_core1", // binary regex: edge|tpu, gxp, ril
+      "vendor/firmware/gxp_fw_core2", // binary regex: edge|tpu, gxp, ril
+      "vendor/firmware/gxp_fw_core3", // binary regex: edge|tpu, gxp, ril
+
+      // NeuralNetworks?
+      "vendor/firmware/mali_csffw-r54p0.bin", // binary regex: neural
+
+      // KDDI, unsure what it is for
+      "vendor/firmware/uecapconfig/KDDI.binarypb",
     ],
     newFiles: [
     ],
@@ -177,6 +203,36 @@ export const deviceBackportConfig: Record<string, BackportConfig> = {
   "panther": {
     sourceBuildId: ANDROID_16_QPR1_DEFAULT_BUILD_ID,
     replaceFiles: [
+      // aoc, unsure what it is for
+      "vendor/firmware/aoc.bin", // binary regex: wlan|wifi, edge|tpu, gxp, neural, synaptics|touchcom, ril
+
+      // bluetooth?
+      "vendor/firmware/brcm/BTFW_D.hcd",
+
+      // dauntless, unsure what it is for
+      "vendor/firmware/dauntless/d3m2.ec.bin",
+      "vendor/firmware/dauntless/evt.ec.bin",
+      "vendor/firmware/dauntless/proto11.ec.bin",
+
+      // WiFi?
+      "vendor/firmware/fw_bcmdhd.bin", // binary regex: wlan|wifi, edge|tpu
+      "vendor/firmware/fw_bcmdhd.map", // binary regex: wlan|wifi, edge|tpu, cellular
+
+      // device generation 7 perhaps?
+      "vendor/firmware/g7.app", // binary regex: wlan|wifi, edge|tpu, gxp
+
+      // TPU?
+      "vendor/firmware/google/edgetpu-janeiro.fw", // binary regex: edge|tpu, ril
+      "vendor/firmware/gxp_fw_core0", // binary regex: edge|tpu, gxp, ril
+      "vendor/firmware/gxp_fw_core1", // binary regex: edge|tpu, gxp, ril
+      "vendor/firmware/gxp_fw_core2", // binary regex: edge|tpu, gxp, ril
+      "vendor/firmware/gxp_fw_core3", // binary regex: edge|tpu, gxp, ril
+
+      // NeuralNetworks?
+      "vendor/firmware/mali_csffw-r54p0.bin", // binary regex: neural
+
+      // KDDI, unsure what it is for?
+      "vendor/firmware/uecapconfig/KDDI.binarypb",
     ],
     newFiles: [
     ],
@@ -203,8 +259,27 @@ export const deviceBackportConfig: Record<string, BackportConfig> = {
   "raven": {
     sourceBuildId: ANDROID_16_QPR1_DEFAULT_BUILD_ID,
     replaceFiles: [
+      // device generation 6 perhaps?
+      "vendor/firmware/g6.app", // binary regex: wlan|wifi, edge|tpu, gxp, ril
+
+      // WiFi?
+      "vendor/firmware/fw_bcmdhd.bin", // binary regex: wlan|wifi, edge|tpu
+      "vendor/firmware/fw_bcmdhd.map", // binary regex: wlan|wifi, edge|tpu, cellular|modem
+
+      // TPU?
+      "vendor/firmware/google/edgetpu-abrolhos.fw", // binary regex: edge|tpu
+
+      // not sure what is dauntless, but anyway
+      "vendor/firmware/dauntless/d3m2.ec.bin",
+      "vendor/firmware/dauntless/evt.ec.bin",
+      "vendor/firmware/dauntless/proto11.ec.bin",
+
+      // misc
+      "vendor/firmware/cs40l20.bin",
     ],
     newFiles: [
+      // bluetooth?
+      "vendor/firmware/brcm/BTFW_D.hcd",
     ],
     firmware: {
       "version-bootloader": "slider-16.3-13642543",
